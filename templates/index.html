@@ -80,6 +80,30 @@
 
     <h3>Total eggs: <span id="total">0</span></h3>
 
+    <h2>Totals per shed</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Shed</th>
+                <th>Eggs</th>
+            </tr>
+        </thead>
+        <tbody id="shed-body">
+        </tbody>
+    </table>
+
+    <h2>Totals per week</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Week</th>
+                <th>Eggs</th>
+            </tr>
+        </thead>
+        <tbody id="week-body">
+        </tbody>
+    </table>
+
     <script>
         function loadRecords() {
             fetch("/api/eggs")
@@ -106,6 +130,25 @@
 
         loadRecords();
 
+        async function loadSummary() {
+            const response = await fetch("/api/eggs/summary");
+            const data = await response.json();
+
+            let shedRows = "";
+            for (const shed in data.by_shed) {
+                shedRows = shedRows + "<tr><td>" + shed + "</td><td>" + data.by_shed[shed] + "</td></tr>";
+            }
+            document.getElementById("shed-body").innerHTML = shedRows;
+
+            let weekRows = "";
+            for (const week in data.by_week) {
+                weekRows = weekRows + "<tr><td>" + week + "</td><td>" + data.by_week[week] + "</td></tr>";
+            }
+            document.getElementById("week-body").innerHTML = weekRows;
+        }
+
+        loadSummary();
+
         document.getElementById("egg-form").addEventListener("submit", async function (event) {
             event.preventDefault();
 
@@ -124,6 +167,7 @@
             if (response.ok) {
                 document.getElementById("egg-form").reset();
                 loadRecords();
+                loadSummary();
             } else {
                 const error = await response.json();
                 alert(error.error);

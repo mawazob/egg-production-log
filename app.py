@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request, render_template
 from flask_cors import CORS
+from datetime import datetime, timedelta
 
 app = Flask(__name__)
 CORS(app)
@@ -45,6 +46,27 @@ def get_records():
         })
 
     return jsonify({"records": result, "total": total})
+
+@app.route("/api/eggs/summary", methods=["GET"])
+def get_summary():
+    by_shed = {}
+    by_week = {}
+
+    for r in records:
+        shed = r["shed"]
+        by_shed[shed] = by_shed.get(shed, 0) + r["count"]
+
+        try:
+            day = datetime.strptime(r["date"], "%Y-%m-%d")
+        except (ValueError, TypeError):
+            continue
+
+        monday = day - timedelta(days=day.weekday())
+        sunday = monday + timedelta(days=6)
+        week = monday.strftime("%d/%m/%Y") + " to " + sunday.strftime("%d/%m/%Y")
+        by_week[week] = by_week.get(week, 0) + r["count"]
+
+    return jsonify({"by_shed": by_shed, "by_week": by_week})
 
 if __name__ == "__main__":
     app.run(debug=True)

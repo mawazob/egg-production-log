@@ -2,6 +2,12 @@
 
 A simple REST API built with Flask for logging daily egg production per shed and getting a running total.
 
+### Live demo
+
+https://egg-production-log.onrender.com/
+
+Hosted on Render's free plan, so the first load after a period of inactivity can take about a minute. Data is stored in memory and is cleared whenever the server restarts.
+
 ### Setup
 
 1. Install Flask and Flask-CORS:
@@ -52,9 +58,28 @@ Example response:
 }
 ```
 
+#### GET /api/eggs/summary
+
+Returns total eggs per shed and per week. Weeks run from Monday to Sunday.
+
+Example response:
+
+```json
+{
+  "by_shed": {
+    "Shed A": 330,
+    "Shed B": 95
+  },
+  "by_week": {
+    "14/12/2026 to 20/12/2026": 325,
+    "21/12/2026 to 27/12/2026": 100
+  }
+}
+```
+
 ### Web page
 
-The page is `templates/index.html`. It has a form for the shed name, date and egg count. When you submit it, JavaScript (`fetch()`) sends a POST request to `/api/eggs`, then calls GET to refresh the table of records and the total, without reloading the page.
+The page is `templates/index.html`. It has a form for the shed name, date and egg count. When you submit it, JavaScript (`fetch()`) sends a POST request to `/api/eggs`, then refreshes three tables without reloading the page: all records with running totals, totals per shed, and totals per week.
 
 ### Testing (PowerShell)
 
