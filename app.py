@@ -1,9 +1,14 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, render_template
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
 
 records = []
 
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 @app.route("/api/eggs", methods=["POST"])
 def add_record():
@@ -24,7 +29,6 @@ def add_record():
     records.append(record)
     return jsonify(record), 201
 
-
 @app.route("/api/eggs", methods=["GET"])
 def get_records():
     total = 0
@@ -41,7 +45,6 @@ def get_records():
         })
 
     return jsonify({"records": result, "total": total})
-
 
 if __name__ == "__main__":
     app.run(debug=True)

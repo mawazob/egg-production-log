@@ -1,0 +1,84 @@
+## Egg Production Log API
+
+A simple REST API built with Flask for logging daily egg production per shed and getting a running total.
+
+### Setup
+
+1. Install Flask and Flask-CORS:
+
+   ```
+   pip install flask flask-cors
+   ``````
+
+2. Run the app:
+
+   ```
+   python app.py
+   ```
+
+The API runs at `http://127.0.0.1:5000`.
+Open `http://127.0.0.1:5000/` in your browser to use the web page.
+
+### Endpoints
+
+#### POST /api/eggs
+
+Logs a daily record.
+
+Example body:
+
+```json
+{"shed": "Shed A", "date": "2026-12-14", "count": 120}
+```
+
+- `shed`, `date` and `count` are required.
+- `count` must be a whole number, 0 or more.
+- Returns the saved record with status `201`.
+- Returns status `400` with an error message if something is missing or invalid.
+
+#### GET /api/eggs
+
+Returns all records, each with a `running_total`, plus the overall `total`.
+
+Example response:
+
+```json
+{
+  "records": [
+    {"id": 1, "shed": "Shed A", "date": "2026-12-14", "count": 120, "running_total": 120},
+    {"id": 2, "shed": "Shed B", "date": "2026-12-14", "count": 95, "running_total": 215}
+  ],
+  "total": 215
+}
+```
+
+### Web page
+
+The page is `templates/index.html`. It has a form for the shed name, date and egg count. When you submit it, JavaScript (`fetch()`) sends a POST request to `/api/eggs`, then calls GET to refresh the table of records and the total, without reloading the page.
+
+### Testing (PowerShell)
+
+```powershell
+Invoke-RestMethod -Uri http://127.0.0.1:5000/api/eggs -Method POST -ContentType "application/json" -Body '{"shed": "Shed A", "date": "2026-12-14", "count": 120}'
+
+Invoke-RestMethod http://127.0.0.1:5000/api/eggs | ConvertTo-Json -Depth 5
+```
+
+### Notes
+
+- Data is stored in an in-memory list, so all records are lost when the server restarts.
+- Flask-CORS is enabled (`CORS(app)`), so the API can also be called from a page opened from a different origin, such as an HTML file opened directly from a folder. It is not needed when Flask serves the page itself.
+
+### Possible uses
+
+This API can be adapted for any small business that records a daily count per unit and wants weekly totals:
+
+- Poultry and egg farms (eggs per shed)
+- Dairy farms (litres of milk per cow)
+- Fish farms (harvest per pond)
+- Small bakeries and food producers (items made per day)
+- Small workshops and tea or coffee growers
+
+## By
+
+***Brian Mawazo***
