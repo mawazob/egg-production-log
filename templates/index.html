@@ -16,7 +16,7 @@
             width: 100px;
         }
 
-        input {
+        input, select {
             padding: 8px;
             font-size: 16px;
         }
@@ -52,7 +52,12 @@
 
     <form id="egg-form">
         <label>Shed name:</label>
-        <input type="text" id="shed" required><br><br>
+        <select id="shed" required>
+            <option value="">Choose a shed</option>
+            <option value="Shed A">Shed A</option>
+            <option value="Shed B">Shed B</option>
+            <option value="Shed C">Shed C</option>
+        </select><br><br>
 
         <label>Date:</label>
         <input type="date" id="date" required><br><br>

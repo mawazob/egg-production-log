@@ -38,6 +38,7 @@ Example body:
 ```
 
 - `shed`, `date` and `count` are required.
+- `shed` must be exactly `Shed A`, `Shed B` or `Shed C`. Any other name is rejected with status `400`.
 - `count` must be a whole number, 0 or more.
 - Returns the saved record with status `201`.
 - Returns status `400` with an error message if something is missing or invalid.
@@ -79,7 +80,7 @@ Example response:
 
 ### Web page
 
-The page is `templates/index.html`. It has a form for the shed name, date and egg count. When you submit it, JavaScript (`fetch()`) sends a POST request to `/api/eggs`, then refreshes three tables without reloading the page: all records with running totals, totals per shed, and totals per week.
+The page is `templates/index.html`. It has a form with a dropdown for the shed (Shed A, B or C), a date and an egg count. When you submit it, JavaScript (`fetch()`) sends a POST request to `/api/eggs`, then refreshes three tables without reloading the page: all records with running totals, totals per shed, and totals per week.
 
 ### Testing (PowerShell)
 

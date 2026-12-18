@@ -6,6 +6,7 @@ app = Flask(__name__)
 CORS(app)
 
 records = []
+SHEDS = ["Shed A", "Shed B", "Shed C"]
 
 @app.route("/")
 def home():
@@ -20,6 +21,9 @@ def add_record():
 
     if not isinstance(data["count"], int) or data["count"] < 0:
         return jsonify({"error": "count must be a whole number, 0 or more"}), 400
+
+    if data["shed"] not in SHEDS:
+        return jsonify({"error": "shed must be Shed A, Shed B or Shed C"}), 400
 
     record = {
         "id": len(records) + 1,
